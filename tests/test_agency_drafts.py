@@ -21,7 +21,7 @@ class DraftTests(TestCase):
         self.assertTrue(rows[-1]["human_review_required"])
         self.assertEqual(len(set(rows[-1]["complete"])), 14)
         self.assertEqual(rows[-2]["role"], "dot")
-        self.assertEqual(rows[-3]["role"], "kimberly")
+        self.assertEqual(rows[-4]["role"], "kimberly")
         self.assertEqual(len(rows[-2]["evidence"]), 13)
         for name in rows[-1]["complete"]:
             single = run(name, ["private"])
@@ -34,3 +34,11 @@ class DraftTests(TestCase):
         failed = run("team", ["ok", ""])
         self.assertNotEqual(failed.returncode, 0)
         self.assertNotIn("human_review_required", failed.stdout)
+
+    def test_publishing(self):
+        result = run("publishing", ["copy", "hold", "pending", "review"])
+        rows = list(map(json.loads, result.stdout.splitlines()))
+        self.assertEqual(rows[-1]["complete"], ["adley", "kimberly", "paige", "dot"])
+        self.assertTrue(rows[-1]["human_review_required"])
+        self.assertEqual(rows[2]["evidence"], [["adley", "copy"], ["kimberly", "hold"]])
+        self.assertNotEqual(run("publishing", ["copy", ""]).returncode, 0)
