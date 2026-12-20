@@ -4,7 +4,7 @@ from types import MappingProxyType
 
 PROCEDURES = MappingProxyType({
     "dot": "Summarize the proposed decisions, owners, unresolved risks and next action.",
-    "otto": "List owners, dependencies and missing inputs. Plan only. Never dispatch.",
+    "paige": "Social Publishing Manager. Review Adley creative and Kimberly findings against supplied Blotato dashboard data. Flag stale or missing inputs, duplicate slots, unresolved reviews and missing media. Hold for human review. Postiz development only.",
     "brandi": "Prepare an intake checklist. Flag missing assets, dates, access and owners.",
     "casey": "Identify client outcomes, risks, and a measurable check-in plan.",
     "research_analyst": "Separate supplied evidence from hypotheses. List research questions.",
@@ -20,9 +20,9 @@ PROCEDURES = MappingProxyType({
 })
 
 STAGES = (
-    ("brandi", "otto"), ("casey", "research_analyst"), ("stevie",),
+    ("brandi",), ("casey", "research_analyst"), ("stevie",),
     ("samantha", "aaron", "adley", "wesley", "jade", "felicia", "sam"),
-    ("kimberly",), ("dot",),
+    ("kimberly",), ("paige",), ("dot",),
 )
 
 
@@ -40,9 +40,11 @@ def draft(directory, target, request, run):
         raise ValueError("invalid directory")
     if not isinstance(request, str) or not 1 <= len(request.strip()) <= 1800:
         raise ValueError("invalid brief")
-    if target != "team" and target not in PROCEDURES:
+    if target not in ("team", "publishing") and target not in PROCEDURES:
         raise ValueError("unknown role")
     stages = STAGES if target == "team" else ((target,),)
+    if target == "publishing":
+        stages = (("adley",), ("kimberly",), ("paige",), ("dot",))
     completed = {}
     for stage in stages:
         evidence = tuple(completed.items())
