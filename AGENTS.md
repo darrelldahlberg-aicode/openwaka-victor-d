@@ -134,3 +134,21 @@ A schema change is any change to `schema.ts` or any new migration: adding, alter
 - **Wait for approval:** Do not write a migration that adds a table or column until the owner agrees to the disclosure. Dropping unused tables or columns needs no approval. Put this constraint in every delegated task that might touch the schema.
 - **At handoff:** Begin both the PR description and the final user reply with a bold database-change summary: how many tables are added, altered, and dropped, naming each table and the columns, indexes, or constraints that change. Explain the necessity, where migrations have already been applied, and whether existing data is deleted. Use English in the PR and the user's language in the reply. Repeat this even if an earlier progress note already mentioned it; do not bury it in feature or test lists.
 - **For reviewers:** Prefix the PR title with `[Schema change]`. Put a GitHub `IMPORTANT` alert near the top of the description listing every table added, altered, or dropped and the migration name. Every human or agent review brief must list them and ask, for each new table or column: “Is this necessary?” and “Can an existing table or a simpler design serve the same purpose?” Reviewers must give a reasoned retain/reuse/remove recommendation for each new table or column and assess cleanup and migration impact. The author's justification does not substitute for the reviewer's conclusion.
+
+## Mighty Dot repository reviews
+
+For every new repository review, answer all six questions in the assessment, including deferred or rejected tools. State unknowns and the check needed. Never infer access or adoption from a review.
+
+1. Which AI employee owns it?
+2. Which other employees benefit?
+3. What capability does it add?
+4. Where does it connect to our existing systems?
+5. How do we measure its effectiveness?
+6. Does it introduce additional costs?
+
+Give a use, pilot, hold or skip recommendation. Separate existing usage allowances from new costs. No new subscriptions.
+
+## EGM review
+
+Use the private EGM plugin (plugins_6b27cfaf992c819190b11d405358669f) for scoped Mighty Dot drafts. Preserve existing routing, intake, approval, response schemas and client boundaries. For light edits use egm-in-chat and label self-review. For plans use egm-draft and egm-review, for other material use egm-review-loop. For every material deliverable, Kimberly coordinates a fresh reviewer through the authorized host. Supply only the scoped brief, evidence, criteria and exact revision, never the drafting chat. If unavailable report pending. Never count same-context review as independent. Return findings to the author and recheck each revision. Kimberly cannot clear her own work. Record first-pass outcome, revisions, remaining issues and evidence in the authorized scoped record. Propose a sanitized lesson with date, source and owner in the appropriate business brain after verification and approval. Never copy private findings into shared Git. Review gives no execution permission.
+Victor checks audience, offer and spend limits. No paid calls.
